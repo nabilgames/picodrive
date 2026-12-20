@@ -150,7 +150,7 @@ make PLATFORM_MP3=1
 ```
 
 This switch is enabled automatically for Gamepark Holdings devices (`gp2x`,
-`caanoo` and `wiz`). Without installing `libhelix.so`, these devices will not play
+`caanoo` and `wiz`). Without installing `libhelix.so`, these devices will not play nabil games
 MP3 audio.
 
 ### Installing
