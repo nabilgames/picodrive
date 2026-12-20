@@ -50,9 +50,61 @@ static void deinit_drivers() {
     deinit_ps2_filesystem_driver();
 }
 
+/* ROM a lancer directement (sans passer par le menu), lue dans game_name.ini */
+extern const char *rom_fname_reload;
+static char autoboot_rom[512];
+
+static void autoboot_from_ini(void)
+{
+    FILE *f;
+    char name[256], cwd[256];
+    size_t n;
+    int i = 0, c;
+
+    if (rom_fname_reload != NULL)
+        return;
+
+    f = fopen("game_name.ini", "rb");
+    if (f == NULL) {
+        printf("autoboot: game_name.ini introuvable, menu normal\n");
+        return;
+    }
+    /* premiere ligne, sans espaces ni retour a la ligne autour */
+    while (i < (int)sizeof(name) - 1 && (c = fgetc(f)) != EOF && c != '\n' && c != '\r')
+        name[i++] = (char)c;
+    fclose(f);
+    name[i] = '\0';
+    while (i > 0 && (name[i-1] == ' ' || name[i-1] == '\t'))
+        name[--i] = '\0';
+    for (i = 0; name[i] == ' ' || name[i] == '\t'; i++)
+        ;
+    if (i > 0)
+        memmove(name, name + i, strlen(name + i) + 1);
+    if (name[0] == '\0') {
+        printf("autoboot: game_name.ini vide, menu normal\n");
+        return;
+    }
+
+    if (strchr(name, ':') != NULL) {
+        /* chemin complet donne tel quel */
+        snprintf(autoboot_rom, sizeof(autoboot_rom), "%s", name);
+    } else {
+        cwd[0] = '\0';
+        getcwd(cwd, sizeof(cwd));
+        n = strlen(cwd);
+        if (n > 0 && cwd[n-1] != '/' && cwd[n-1] != '\\')
+            snprintf(autoboot_rom, sizeof(autoboot_rom), "%s/%s", cwd, name);
+        else
+            snprintf(autoboot_rom, sizeof(autoboot_rom), "%s%s", cwd, name);
+    }
+    printf("autoboot: ROM = %s\n", autoboot_rom);
+    rom_fname_reload = autoboot_rom;
+}
+
 int  plat_target_init(void)
-{ 
-    return 0; 
+{
+    autoboot_from_ini();
+    return 0;
 }
 
 /* System level deinitialization */
