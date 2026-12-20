@@ -50,7 +50,7 @@ static struct in_default_bind in_ps2_defbinds[] =
 	{ PAD_CROSS,       IN_BINDTYPE_PLAYER12, GBTN_B },
 	{ PAD_CIRCLE,      IN_BINDTYPE_PLAYER12, GBTN_C },
 	{ PAD_START,       IN_BINDTYPE_PLAYER12, GBTN_START },
-	{ PAD_TRIANGLE,    IN_BINDTYPE_EMU, PEVB_SWITCH_RND },
+	/* Triangle: desactive (ne change plus le rendu) */
 	{ PAD_L1,          IN_BINDTYPE_EMU, PEVB_STATE_SAVE },
 	{ PAD_R1,          IN_BINDTYPE_EMU, PEVB_STATE_LOAD },
 	{ PAD_SELECT,      IN_BINDTYPE_EMU, PEVB_MENU },
@@ -918,9 +918,13 @@ void pemu_prep_defconfig(void)
 	defaultConfig.filter = EOPT_FILTER_BILINEAR; // bilinear filtering
 	defaultConfig.scaling = EOPT_SCALE_43;
 	defaultConfig.vscaling = EOPT_VSCALE_FULL;
-	defaultConfig.renderer = RT_8BIT_ACC;
+	defaultConfig.renderer = RT_16BIT;       // meilleures couleurs
 	defaultConfig.renderer32x = RT_8BIT_ACC;
 	defaultConfig.EmuOpt |= EOPT_SHOW_RTC;
+	defaultConfig.EmuOpt |= EOPT_VSYNC;       // pas de dechirement de l'image
+	defaultConfig.EmuOpt |= EOPT_NO_AUTOSVCFG; // ne pas ecrire la config (disque en lecture seule)
+	defaultConfig.EmuOpt &= ~EOPT_EN_CD_LEDS;  // pas de LEDs du Sega CD
+	defaultConfig.s_PicoOpt |= POPT_ACC_SPRITES | POPT_DIS_SPRITE_LIM;
 }
 
 /* check configuration for inconsistencies */
