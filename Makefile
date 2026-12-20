@@ -247,6 +247,9 @@ LDLIBS += -lpatches -lgskit -ldmakit -lps2_drivers
 OBJS += platform/ps2/plat.o
 OBJS += platform/ps2/emu.o
 OBJS += platform/ps2/in_ps2.o
+OBJS += platform/ps2/ps2_cdrom_case.o
+LDFLAGS += -Wl,--wrap=fopen -Wl,--wrap=open -Wl,--wrap=stat -Wl,--wrap=mkdir
+LDFLAGS += -Wl,--wrap=opendir -Wl,--wrap=readdir
 USE_FRONTEND = 1
 endif
 ifeq "$(PLATFORM)" "win32"
