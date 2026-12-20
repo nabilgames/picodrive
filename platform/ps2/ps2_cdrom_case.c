@@ -190,10 +190,10 @@ FILE *__wrap_fopen(const char *path, const char *mode)
 
 	if (f == NULL && cdrom_alt_dot(fixed, alt, sizeof(alt)))
 		f = __real_fopen(alt, mode);
-	/* Lecture seule : gros tampon stdio (64 Ko). Sans ca, chaque secteur
+	/* Lecture seule : gros tampon stdio (256 Ko). Sans ca, chaque secteur
 	 * du CD est relu 5-6 fois avec de petites lectures -> chargement tres lent. */
 	if (f != NULL && mode != NULL && mode[0] == 'r' && strchr(mode, '+') == NULL)
-		setvbuf(f, NULL, _IOFBF, 64 * 1024);
+		setvbuf(f, NULL, _IOFBF, 256 * 1024);
 	return f;
 }
 
