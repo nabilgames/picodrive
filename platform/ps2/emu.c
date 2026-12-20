@@ -915,7 +915,7 @@ void pemu_prep_defconfig(void)
 {
 	defaultConfig.s_PsndRate = 22050;
 	defaultConfig.s_PicoCDBuffers = 64;
-	defaultConfig.filter = EOPT_FILTER_BILINEAR; // bilinear filtering
+	defaultConfig.filter = EOPT_FILTER_NONE; // pixels nets (comme l autre ISO)
 	defaultConfig.scaling = EOPT_SCALE_43;
 	defaultConfig.vscaling = EOPT_VSCALE_FULL;
 	defaultConfig.renderer = RT_16BIT;       // meilleures couleurs
